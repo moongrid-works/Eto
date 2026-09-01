@@ -30,7 +30,7 @@ EOM;
         mb_language('japanese');//言語設定
         mb_internal_encoding('UTF-8');//送信方法の設定
 
-        $to = '07takaishi@gmail.com';//管理者のメールアドレス
+        $to = 'example@example.com';//管理者のメールアドレス
         $subject = 'お問い合わせがありました';//件名
         //ヘッダー情報（送信元のメールアドレスの設定で架空のものでもよい）
 
