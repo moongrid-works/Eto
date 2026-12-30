@@ -112,26 +112,26 @@ h2.section-title {
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background: transparent;
+  background: #81d8d0;
   cursor: pointer;
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
+  isolation: isolate;
   transition: transform 0.6s ease;
 }
 
-/* 背景との色の合成 */
+/* 背景に重なった部分の色を反転 */
 .hamburger::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background-color: #81d8d0;
+  background: #fff;
   mix-blend-mode: difference;
   pointer-events: none;
   z-index: 0;
-  transition: background-color 0.6s ease;
 }
 
 .hamburger span {
@@ -145,32 +145,47 @@ h2.section-title {
   margin-left: -30%;
   margin-top: -1.5px;
   z-index: 1;
-  transition: transform 0.6s ease, background-color 0.6s ease;
+  transition:
+    transform 0.6s ease,
+    background-color 0.6s ease,
+    opacity 0.3s ease;
 }
 
-/* タップ後 */
+/* 通常時：三本線 */
+.hamburger span:nth-child(1) {
+  transform: translateY(-8px);
+}
+
+.hamburger span:nth-child(2) {
+  transform: translateY(0);
+}
+
+.hamburger span:nth-child(3) {
+  transform: translateY(8px);
+}
+
+/* メニューを開いたとき */
 .hamburger.open {
   transform: rotateY(180deg);
 }
 
 .hamburger.open::before {
-  background-color: #fff;
+  background: #fff;
 }
 
 .hamburger.open span {
   background-color: #81d8d0;
 }
 
-/* 1本目・3本目で×を作る */
-.hamburger span:nth-child(1) {
+.hamburger.open span:nth-child(1) {
   transform: rotate(45deg);
 }
 
-.hamburger span:nth-child(2) {
-  display: none;
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
 }
 
-.hamburger span:nth-child(3) {
+.hamburger.open span:nth-child(3) {
   transform: rotate(-45deg);
 }
 
