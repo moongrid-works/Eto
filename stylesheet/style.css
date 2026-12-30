@@ -108,19 +108,36 @@ h2.section-title {
   }
 }
 
+.hamburger-wrapper {
+  display: none;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+@media (max-width: 768px) {
+  .hamburger-wrapper {
+    display: block;
+  }
+}
+
 .hamburger {
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background: #81d8d0;
+  background: #7E272F;
   cursor: pointer;
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
+  mix-blend-mode: difference;
   transition: transform 0.6s ease, background-color 0.6s ease;
-  /*border: 1px solid $color-bg;   // 円の外側に細い線*/
+  /*border: 1px solid $color-bg;*/
 }
+
+/* 三本線 */
 .hamburger span {
   display: block;
   position: absolute;
@@ -128,32 +145,48 @@ h2.section-title {
   left: 50%;
   width: 60%;
   height: 3px;
-  background: #fff;
+  background: #000;
   margin-left: -30%;
   margin-top: -1.5px;
-  transition: transform 0.6s ease, background-color 0.6s ease;
+  transition:
+    transform 0.6s ease,
+    background-color 0.6s ease,
+    opacity 0.6s ease;
 }
 
-/* タップ後 */
-.hamburger.open {
-  transform: rotateY(180deg);
-  background-color: #fff;
-}
-
-.hamburger.open span {
-  background-color: #81d8d0;
-}
-
-/* 1本目・3本目で×を作る */
+/* 通常時：三本線 */
 .hamburger span:nth-child(1) {
-  transform: rotate(45deg);
+  transform: translateY(-8px);
 }
 
 .hamburger span:nth-child(2) {
-  display: none;
+  opacity: 1;
 }
 
 .hamburger span:nth-child(3) {
+  transform: translateY(8px);
+}
+
+/* クリック後 */
+.hamburger.open {
+  transform: rotateY(180deg);
+  background-color: #000;
+}
+
+.hamburger.open span {
+  background-color: #7E272F;
+}
+
+/* クリック後：×に変化 */
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
   transform: rotate(-45deg);
 }
 
