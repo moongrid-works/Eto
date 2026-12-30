@@ -108,6 +108,22 @@ h2.section-title {
   }
 }
 
+/* ハンバーガーメニューの配置 */
+.hamburger-wrapper {
+  display: none;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+@media (max-width: 768px) {
+  .hamburger-wrapper {
+    display: block;
+  }
+}
+
+/* ハンバーガーボタン */
 .hamburger {
   width: 50px;
   height: 50px;
@@ -118,22 +134,11 @@ h2.section-title {
   display: flex;
   justify-content: center;
   align-items: center;
-  isolation: isolate;
   transition: transform 0.6s ease;
-}
-
-/* 背景に重なった部分の色を反転 */
-.hamburger::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: #fff;
   mix-blend-mode: difference;
-  pointer-events: none;
-  z-index: 0;
 }
 
+/* 三本線 */
 .hamburger span {
   display: block;
   position: absolute;
@@ -144,10 +149,8 @@ h2.section-title {
   background: #fff;
   margin-left: -30%;
   margin-top: -1.5px;
-  z-index: 1;
   transition:
     transform 0.6s ease,
-    background-color 0.6s ease,
     opacity 0.3s ease;
 }
 
@@ -164,19 +167,12 @@ h2.section-title {
   transform: translateY(8px);
 }
 
-/* メニューを開いたとき */
+/* クリック時：ボタンを回転 */
 .hamburger.open {
   transform: rotateY(180deg);
 }
 
-.hamburger.open::before {
-  background: #fff;
-}
-
-.hamburger.open span {
-  background-color: #81d8d0;
-}
-
+/* クリック時：×印 */
 .hamburger.open span:nth-child(1) {
   transform: rotate(45deg);
 }
