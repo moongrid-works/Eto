@@ -108,53 +108,19 @@ h2.section-title {
   }
 }
 
-/* ハンバーガーメニューの配置 */
-.hamburger-wrapper {
-  display: none;
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  z-index: 1000;
-}
-
-@media (max-width: 768px) {
-  .hamburger-wrapper {
-    display: block;
-  }
-}
-
-/* ハンバーガーメニューの配置 */
-.hamburger-wrapper {
-  display: none;
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  z-index: 1000;
-}
-
-@media (max-width: 768px) {
-  .hamburger-wrapper {
-    display: block;
-  }
-}
-
-/* ハンバーガーボタン */
 .hamburger {
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background-color: #81d8d0;
+  background: #81d8d0;
   cursor: pointer;
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
-  transition:
-    transform 0.6s ease,
-    background-color 0.6s ease;
+  transition: transform 0.6s ease, background-color 0.6s ease;
+  /*border: 1px solid $color-bg;   // 円の外側に細い線*/
 }
-
-/* 三本線 */
 .hamburger span {
   display: block;
   position: absolute;
@@ -162,49 +128,32 @@ h2.section-title {
   left: 50%;
   width: 60%;
   height: 3px;
-  background-color: #fff;
+  background: #fff;
   margin-left: -30%;
   margin-top: -1.5px;
-  transition:
-    transform 0.6s ease,
-    background-color 0.6s ease,
-    opacity 0.3s ease;
+  transition: transform 0.6s ease, background-color 0.6s ease;
 }
 
-/* 通常時：三本線 */
-.hamburger span:nth-child(1) {
-  transform: translateY(-8px);
-}
-
-.hamburger span:nth-child(2) {
-  transform: translateY(0);
-}
-
-.hamburger span:nth-child(3) {
-  transform: translateY(8px);
-}
-
-/* クリック時：ボタンの色を反転 */
+/* タップ後 */
 .hamburger.open {
   transform: rotateY(180deg);
   background-color: #fff;
 }
 
-/* クリック時：線の色を反転 */
 .hamburger.open span {
   background-color: #81d8d0;
 }
 
-/* クリック時：×印 */
-.hamburger.open span:nth-child(1) {
+/* 1本目・3本目で×を作る */
+.hamburger span:nth-child(1) {
   transform: rotate(45deg);
 }
 
-.hamburger.open span:nth-child(2) {
-  opacity: 0;
+.hamburger span:nth-child(2) {
+  display: none;
 }
 
-.hamburger.open span:nth-child(3) {
+.hamburger span:nth-child(3) {
   transform: rotate(-45deg);
 }
 
