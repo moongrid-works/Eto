@@ -101,6 +101,7 @@ h2.section-title {
   top: 20px;
   right: 20px;
   z-index: 1000;
+  mix-blend-mode: difference;
 }
 
 @media (max-width: 768px) {
@@ -121,11 +122,6 @@ h2.section-title {
   justify-content: center;
   align-items: center;
   transition: transform 0.6s ease, background-color 0.6s ease;
-}
-
-/* 通常時だけブレンド */
-.hamburger:not(.open) {
-  mix-blend-mode: difference;
 }
 
 /* クリック後はブレンド解除 */
