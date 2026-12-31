@@ -101,12 +101,16 @@ h2.section-title {
   top: 20px;
   right: 20px;
   z-index: 1000;
-  mix-blend-mode: difference;
 }
 @media (max-width: 768px) {
   .hamburger-wrapper {
     display: block;
   }
+}
+
+/* 通常時だけブレンド */
+.hamburger:not(.open) {
+  mix-blend-mode: difference;
 }
 
 .hamburger {
