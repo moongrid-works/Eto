@@ -101,21 +101,8 @@ h2.section-title {
   top: 20px;
   right: 20px;
   z-index: 1000;
+  mix-blend-mode: difference;
 }
-@media (max-width: 768px) {
-  .hamburger-wrapper {
-    display: block;
-  }
-}
-
-.hamburger-wrapper {
-  display: none;
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  z-index: 1000;
-}
-
 @media (max-width: 768px) {
   .hamburger-wrapper {
     display: block;
@@ -126,13 +113,12 @@ h2.section-title {
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background: #7E272F;
+  background: #81d8d0;
   cursor: pointer;
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
-  mix-blend-mode: difference;
   transition: transform 0.6s ease, background-color 0.6s ease;
   /*border: 1px solid $color-bg;*/
 }
@@ -145,7 +131,7 @@ h2.section-title {
   left: 50%;
   width: 60%;
   height: 3px;
-  background: #000;
+  background: #fff;
   margin-left: -30%;
   margin-top: -1.5px;
   transition:
@@ -170,11 +156,11 @@ h2.section-title {
 /* クリック後 */
 .hamburger.open {
   transform: rotateY(180deg);
-  background-color: #000;
+  background-color: #fff;
 }
 
 .hamburger.open span {
-  background-color: #7E272F;
+  background-color: #81d8d0;
 }
 
 /* クリック後：×に変化 */
