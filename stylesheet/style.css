@@ -156,11 +156,11 @@ h2.section-title {
 /* クリック後 */
 .hamburger.open {
   transform: rotateY(180deg);
-  background-color: #fff;
+  background-color: #000000;
 }
 
 .hamburger.open span {
-  background-color: #81d8d0;
+  background-color: #7E272F;
 }
 
 /* クリック後：×に変化 */
